@@ -14,6 +14,8 @@ import 'package:nexpill/ui/forecast_screen.dart';
 import 'package:nexpill/ui/give_dose_sheet.dart';
 import 'package:nexpill/ui/history_screen.dart';
 import 'package:nexpill/ui/language.dart';
+import 'package:nexpill/ui/medicine_info_screen.dart';
+import 'package:nexpill/ui/prescriptions_screen.dart';
 import 'package:nexpill/ui/layout.dart';
 import 'package:nexpill/ui/medication_card.dart';
 import 'package:nexpill/ui/medication_editor.dart';
@@ -329,6 +331,16 @@ class _CareScreenState extends State<CareScreen> with WidgetsBindingObserver {
             tooltip: context.l.doseHistory,
             icon: const Icon(Icons.history),
             onPressed: () => _push(HistoryScreen(store: _store, patient: patient)),
+          ),
+          IconButton(
+            tooltip: 'Prescriptions',
+            icon: const Icon(Icons.description_outlined),
+            onPressed: () => _push(const PrescriptionsScreen()),
+          ),
+          IconButton(
+            tooltip: 'Medicine Info',
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => _push(const MedicineInfoScreen()),
           ),
           IconButton(
             tooltip: context.l.settings,
