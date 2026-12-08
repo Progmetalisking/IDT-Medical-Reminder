@@ -65,8 +65,81 @@
     <!-- Medicines Section (Stage 6) -->
     <section id="section-medicines" class="page-section">
       <div class="card">
-        <h2>Medicines &amp; Schedules</h2>
-        <p class="muted">Medicine management will be connected in Stage 6.</p>
+        <h2 id="med-form-title">Add Medicine</h2>
+        <p class="muted">
+          Enter instructions exactly as provided by your doctor or pharmacist.
+        </p>
+        <div id="med-form-message" class="alert" style="display: none;"></div>
+        <form id="medicine-form" class="form-grid">
+          <div class="form-group">
+            <label for="med-name">Medicine Name *</label>
+            <input id="med-name" type="text" placeholder="e.g. Paracetamol" required />
+          </div>
+          <div class="form-group">
+            <label for="med-dosage">Prescribed Dosage *</label>
+            <input id="med-dosage" type="text" placeholder="e.g. 500 mg (1 tablet)" required />
+          </div>
+          <div class="form-group">
+            <label for="med-form-type">Medicine Form</label>
+            <select id="med-form-type">
+              <option value="Tablet">Tablet</option>
+              <option value="Capsule">Capsule</option>
+              <option value="Syrup">Syrup</option>
+              <option value="Drops">Drops</option>
+              <option value="Injection">Injection</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="med-frequency">Frequency</label>
+            <select id="med-frequency">
+              <option value="Once daily">Once daily</option>
+              <option value="Twice daily">Twice daily</option>
+              <option value="Three times daily">Three times daily</option>
+              <option value="Every 8 hours">Every 8 hours</option>
+              <option value="As needed">As needed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="med-times">Scheduled Times (comma-separated)</label>
+            <input id="med-times" type="text" placeholder="e.g. 08:00, 20:00" />
+          </div>
+          <div class="form-group">
+            <label for="med-start-date">Start Date *</label>
+            <input id="med-start-date" type="date" required />
+          </div>
+          <div class="form-group">
+            <label for="med-end-date">End Date (optional)</label>
+            <input id="med-end-date" type="date" />
+          </div>
+          <div class="form-group form-full">
+            <label for="med-instructions">Healthcare Professional's Instructions *</label>
+            <input id="med-instructions" type="text" placeholder="e.g. Take after food with water" required />
+          </div>
+          <div class="form-group form-full">
+            <label for="med-notes">Additional Notes</label>
+            <textarea id="med-notes" rows="2" placeholder="Optional notes"></textarea>
+          </div>
+          <div class="form-actions form-full">
+            <button id="med-submit-btn" type="submit" class="btn btn-primary">Save Medicine</button>
+            <button id="med-cancel-btn" type="button" class="btn btn-secondary" style="display: none;">Cancel Edit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="list-header">
+          <h2>Your Medicines</h2>
+          <div class="filter-bar">
+            <input id="med-search" type="search" placeholder="Search by name..." />
+            <select id="med-filter">
+              <option value="all">All</option>
+              <option value="active">Active</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div id="medicines-list"></div>
       </div>
     </section>
 
@@ -96,6 +169,7 @@
   </main>
 
   <script src="js/storage.js"></script>
+  <script src="js/medicines.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

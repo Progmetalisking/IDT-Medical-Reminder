@@ -43,9 +43,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const activeProfile = profiles.find((p) => p.id === activeId);
     const data = MedMateStorage.getUserData(activeId);
 
+    const activeMeds = data.medicines.filter(
+      (m) => !window.MedMateMedicines || !MedMateMedicines.isCompleted(m)
+    );
+
     document.getElementById("welcome-heading").textContent =
       `Welcome, ${activeProfile ? activeProfile.name : "User"}`;
-    document.getElementById("stat-medicines").textContent = data.medicines.length;
+    document.getElementById("stat-medicines").textContent = activeMeds.length;
 
     const today = new Date().toISOString().slice(0, 10);
     const takenToday = data.doseRecords.filter(
@@ -55,13 +59,29 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("stat-taken").textContent = takenToday;
     document.getElementById("stat-pending").textContent = Math.max(
       0,
-      data.medicines.length - takenToday
+      activeMeds.length - takenToday
     );
+
+    const dashList = document.getElementById("dashboard-medicines-list");
+    if (dashList) {
+      if (activeMeds.length === 0) {
+        dashList.innerHTML =
+          'No active medicines yet. Go to <strong>Medicines</strong> to add one.';
+      } else {
+        dashList.innerHTML = activeMeds
+          .map(
+            (m) =>
+              `<div class="med-item"><strong>${m.name}</strong> (${m.dosage}) — ${(m.times || []).join(", ") || m.frequency}</div>`
+          )
+          .join("");
+      }
+    }
   }
 
   profileSelect.addEventListener("change", (e) => {
     MedMateStorage.setActiveProfileId(e.target.value);
     renderDashboard();
+    if (window.MedMateMedicines) MedMateMedicines.renderList();
   });
 
   addProfileBtn.addEventListener("click", () => {
@@ -70,8 +90,12 @@ document.addEventListener("DOMContentLoaded", () => {
     MedMateStorage.createProfile(name);
     renderProfiles();
     renderDashboard();
+    if (window.MedMateMedicines) MedMateMedicines.renderList();
   });
 
+  window.MedMateApp = { refreshDashboard: renderDashboard };
+
+  if (window.MedMateMedicines) MedMateMedicines.init();
   renderProfiles();
   renderDashboard();
 });
