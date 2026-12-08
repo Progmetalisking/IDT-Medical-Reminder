@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedMate — Medication Reminder &amp; Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">MedMate</span>
+      <span class="brand-tag">Student Prototype</span>
+    </div>
+
+    <div class="profile-bar">
+      <label for="profile-select">Profile:</label>
+      <select id="profile-select" aria-label="Select user profile"></select>
+      <button id="add-profile-btn" type="button" class="btn btn-secondary">+ Profile</button>
+    </div>
+  </header>
+
+  <nav class="navbar" aria-label="Main navigation">
+    <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+    <button class="nav-btn" data-section="medicines">Medicines</button>
+    <button class="nav-btn" data-section="history">History</button>
+    <button class="nav-btn" data-section="prescriptions">Prescriptions</button>
+    <button class="nav-btn" data-section="medicine-info">Medicine Info</button>
+  </nav>
+
+  <main class="container">
+    <!-- Dashboard Section -->
+    <section id="section-dashboard" class="page-section active">
+      <div class="card welcome-card">
+        <h1 id="welcome-heading">Welcome to MedMate</h1>
+        <p class="muted">
+          Organise your prescribed medicines, track daily schedules, and keep a
+          personal dose log. <strong>Not a medical diagnosis tool.</strong>
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <span class="stat-label">Active Medicines</span>
+          <strong id="stat-medicines" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Taken Today</span>
+          <strong id="stat-taken" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Pending / Upcoming</span>
+          <strong id="stat-pending" class="stat-value">0</strong>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Today's Medicines</h2>
+        <div id="dashboard-medicines-list" class="empty-state">
+          No medicines added yet. Go to <strong>Medicines</strong> to add one.
+        </div>
+      </div>
+    </section>
+
+    <!-- Medicines Section (Stage 6) -->
+    <section id="section-medicines" class="page-section">
+      <div class="card">
+        <h2>Medicines &amp; Schedules</h2>
+        <p class="muted">Medicine management will be connected in Stage 6.</p>
+      </div>
+    </section>
+
+    <!-- History Section (Stage 7) -->
+    <section id="section-history" class="page-section">
+      <div class="card">
+        <h2>Dose History</h2>
+        <p class="muted">Dose tracking and history will be connected in Stage 7.</p>
+      </div>
+    </section>
+
+    <!-- Prescriptions Section (Stage 8) -->
+    <section id="section-prescriptions" class="page-section">
+      <div class="card">
+        <h2>Prescriptions</h2>
+        <p class="muted">Prescription storage will be connected in Stage 8.</p>
+      </div>
+    </section>
+
+    <!-- Medicine Info Section (Stage 8) -->
+    <section id="section-medicine-info" class="page-section">
+      <div class="card">
+        <h2>Medicine Information</h2>
+        <p class="muted">Sample medicine reference will be connected in Stage 8.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
