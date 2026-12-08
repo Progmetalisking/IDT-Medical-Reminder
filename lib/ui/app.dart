@@ -110,7 +110,7 @@ class _NexpillAppState extends State<NexpillApp> with WidgetsBindingObserver {
     return ValueListenableBuilder(
       valueListenable: chosenLanguage,
       builder: (context, chosen, _) => MaterialApp(
-        title: 'Nexpill',
+        title: 'MedMate',
         debugShowCheckedModeBanner: false,
         navigatorKey: _navigator,
         theme: NexpillTheme.light(),

@@ -12,8 +12,10 @@ import 'package:nexpill/ui/care_store.dart';
 import 'package:nexpill/ui/language.dart';
 
 Future<void> main() async {
+  // 1. Ensure Flutter's widget binding is ready before calling native plugins.
   WidgetsFlutterBinding.ensureInitialized();
 
+  // 2. Initialize local Android notifications and listen for notification taps.
   final taps = ValueNotifier<ReminderTag?>(null);
   final notifications = NotificationService();
   await notifications.init(
@@ -22,8 +24,8 @@ Future<void> main() async {
   );
   taps.value = await notifications.launchTag();
 
-  // Saved for the reminder isolate, which can't ask the phone. NexpillApp
-  // keeps both in step with MediaQuery once it's on screen.
+  // 3. Load 24-hour clock and language preferences for both the UI and
+  //    background reminder isolate.
   use24HourClock = PlatformDispatcher.instance.alwaysUse24HourFormat;
   await Preferences.setUse24HourClock(use24HourClock);
   chosenLanguage.value = await Preferences.language();
@@ -32,11 +34,12 @@ Future<void> main() async {
   await useLanguage(language);
   await Preferences.setLanguageInUse(language.languageCode);
 
+  // 4. Create the central CareStore (SQLite repository + notifications) and
+  //    replan the upcoming week's reminders on every app launch.
   final store = CareStore(repository: CareRepository(), notifications: notifications);
-  // Every start replans the week's reminders, so they never run out while
-  // the app is in use.
   await store.refresh();
 
+  // 5. Start the MedMate (Nexpill) Flutter UI.
   runApp(NexpillApp(
     store: store,
     reminderTaps: taps,

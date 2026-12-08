@@ -146,6 +146,24 @@ Nexpill uses a clean, layered architecture without heavy third-party state-manag
 
 ---
 
+## Stage 2: Simplification & Restructuring Summary
+
+The following changes were implemented in `IDT-Medical-Reminder` while keeping the original `orginalbitchfucking medrem` folder untouched:
+
+1. **Dependencies Reviewed (`pubspec.yaml`)**:
+   - Verified all 8 runtime dependencies (`flutter`, `flutter_localizations`, `flutter_local_notifications`, `intl`, `path`, `shared_preferences`, `sqflite`, `timezone`, `url_launcher`) are actively used and minimal.
+   - Kept `name: nexpill` in `pubspec.yaml` so existing `package:nexpill/...` imports across 40+ files and tests remain intact.
+2. **MedMate Branding & Beginner Comments (`lib/main.dart`, `lib/ui/app.dart`)**:
+   - Updated the MaterialApp title in `lib/ui/app.dart` from `Nexpill` to `MedMate`.
+   - Added step-by-step plain-English comments in `lib/main.dart` explaining Flutter initialization, notifications, preferences, `CareStore`, and `runApp`.
+3. **Improved Error Handling (`lib/ui/care_store.dart`)**:
+   - Added `lastError` and `clearError()` to `CareStore`.
+   - Wrapped `load()`, `change()`, and `refresh()` in `try/catch` blocks that log technical details via `debugPrint` for developers while storing a safe, plain-English message for the UI.
+4. **Beginner Documentation (`docs/BEGINNER_GUIDE.md`)**:
+   - Created a beginner-friendly guide covering folders, important files, app startup, component communication, SQLite/SharedPreferences data storage, running the app, and making basic modifications.
+
+---
+
 ## 8. Android Integration Status
 
 **Android packaging is already 100% built in** via Flutter's `android/` directory:

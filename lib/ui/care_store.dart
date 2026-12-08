@@ -25,18 +25,35 @@ class CareStore extends ChangeNotifier {
   CareSnapshot _care =
       const CareSnapshot(patients: [], medications: [], doses: []);
   bool _loaded = false;
+  String? _lastError;
 
   CareSnapshot get care => _care;
   bool get loaded => _loaded;
+
+  /// A plain-English error message for the UI if the last database or
+  /// notification operation failed, or null when everything succeeded.
+  String? get lastError => _lastError;
+
+  void clearError() {
+    if (_lastError == null) return;
+    _lastError = null;
+    notifyListeners();
+  }
 
   /// The moment statuses are worked out for. Moves on with [tick].
   DateTime get now => _now ??= _clock();
   DateTime? _now;
 
   Future<void> load() async {
-    _care = await repository.snapshot();
-    _loaded = true;
-    _now = _clock();
+    try {
+      _care = await repository.snapshot();
+      _loaded = true;
+      _now = _clock();
+      _lastError = null;
+    } catch (error, stackTrace) {
+      debugPrint('CareStore.load failed: $error\n$stackTrace');
+      _lastError = 'Could not load your medication data. Please try again.';
+    }
     notifyListeners();
   }
 
@@ -47,17 +64,30 @@ class CareStore extends ChangeNotifier {
 
   /// Runs [edit], then brings the reminders and every screen up to date.
   Future<T> change<T>(Future<T> Function(CareRepository repo) edit) async {
-    final result = await edit(repository);
-    await syncReminders(notifications, repository: repository, now: _clock());
-    await load();
-    return result;
+    try {
+      final result = await edit(repository);
+      await syncReminders(notifications, repository: repository, now: _clock());
+      await load();
+      return result;
+    } catch (error, stackTrace) {
+      debugPrint('CareStore.change failed: $error\n$stackTrace');
+      _lastError = 'Could not save your changes. Please try again.';
+      notifyListeners();
+      rethrow;
+    }
   }
 
   /// Replans and reloads without changing anything: on app start, and when
   /// coming back to the app, since a reminder's "Mark given" may have
   /// logged a dose while it was away.
   Future<void> refresh() async {
-    await syncReminders(notifications, repository: repository, now: _clock());
-    await load();
+    try {
+      await syncReminders(notifications, repository: repository, now: _clock());
+      await load();
+    } catch (error, stackTrace) {
+      debugPrint('CareStore.refresh failed: $error\n$stackTrace');
+      _lastError = 'Could not refresh reminders. Please try again.';
+      notifyListeners();
+    }
   }
 }
