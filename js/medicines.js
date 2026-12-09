@@ -183,7 +183,13 @@ const MedMateMedicines = (() => {
       }
 
       const times = timesRaw
-        ? timesRaw.split(",").map((t) => t.trim()).filter(Boolean)
+        ? timesRaw
+            .split(",")
+            .map((t) => {
+              const m = t.trim().match(/^(\d{1,2}):(\d{2})$/);
+              return m ? `${m[1].padStart(2, "0")}:${m[2]}` : t.trim();
+            })
+            .filter(Boolean)
         : [];
       const days = Array.from(document.querySelectorAll('input[name="med-day"]:checked')).map(
         (cb) => cb.value
