@@ -234,10 +234,10 @@ document.addEventListener("DOMContentLoaded", () => {
   profileSelect.addEventListener("change", (e) => {
     MedMateStorage.setActiveProfileId(e.target.value);
     renderDashboard();
-    if (window.MedMateMedicines) MedMateMedicines.renderList();
-    if (window.MedMateHistory) MedMateHistory.render();
-    if (window.MedMatePrescriptions) MedMatePrescriptions.render();
-    if (window.MedMateMedicineInfo) MedMateMedicineInfo.render();
+    if (typeof MedMateMedicines !== "undefined") MedMateMedicines.renderList();
+    if (typeof MedMateHistory !== "undefined") MedMateHistory.render();
+    if (typeof MedMatePrescriptions !== "undefined") MedMatePrescriptions.render();
+    if (typeof MedMateMedicineInfo !== "undefined") MedMateMedicineInfo.render();
   });
 
   addProfileBtn.addEventListener("click", () => {
@@ -246,10 +246,10 @@ document.addEventListener("DOMContentLoaded", () => {
     MedMateStorage.createProfile(name);
     renderProfiles();
     renderDashboard();
-    if (window.MedMateMedicines) MedMateMedicines.renderList();
-    if (window.MedMateHistory) MedMateHistory.render();
-    if (window.MedMatePrescriptions) MedMatePrescriptions.render();
-    if (window.MedMateMedicineInfo) MedMateMedicineInfo.render();
+    if (typeof MedMateMedicines !== "undefined") MedMateMedicines.renderList();
+    if (typeof MedMateHistory !== "undefined") MedMateHistory.render();
+    if (typeof MedMatePrescriptions !== "undefined") MedMatePrescriptions.render();
+    if (typeof MedMateMedicineInfo !== "undefined") MedMateMedicineInfo.render();
   });
 
   window.MedMateApp = { refreshDashboard: renderDashboard };
@@ -269,10 +269,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (window.MedMateMedicines) MedMateMedicines.init();
-  if (window.MedMateHistory) MedMateHistory.init();
-  if (window.MedMatePrescriptions) MedMatePrescriptions.init();
-  if (window.MedMateMedicineInfo) MedMateMedicineInfo.init();
+  if (typeof MedMateMedicines !== "undefined") MedMateMedicines.init();
+  if (typeof MedMateHistory !== "undefined") MedMateHistory.init();
+  if (typeof MedMatePrescriptions !== "undefined") MedMatePrescriptions.init();
+  if (typeof MedMateMedicineInfo !== "undefined") MedMateMedicineInfo.init();
   renderProfiles();
   renderDashboard();
   updateNotificationBanner();
