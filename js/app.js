@@ -235,6 +235,9 @@ document.addEventListener("DOMContentLoaded", () => {
     MedMateStorage.setActiveProfileId(e.target.value);
     renderDashboard();
     if (window.MedMateMedicines) MedMateMedicines.renderList();
+    if (window.MedMateHistory) MedMateHistory.render();
+    if (window.MedMatePrescriptions) MedMatePrescriptions.render();
+    if (window.MedMateMedicineInfo) MedMateMedicineInfo.render();
   });
 
   addProfileBtn.addEventListener("click", () => {
@@ -244,6 +247,9 @@ document.addEventListener("DOMContentLoaded", () => {
     renderProfiles();
     renderDashboard();
     if (window.MedMateMedicines) MedMateMedicines.renderList();
+    if (window.MedMateHistory) MedMateHistory.render();
+    if (window.MedMatePrescriptions) MedMatePrescriptions.render();
+    if (window.MedMateMedicineInfo) MedMateMedicineInfo.render();
   });
 
   window.MedMateApp = { refreshDashboard: renderDashboard };
