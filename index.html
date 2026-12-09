@@ -39,26 +39,63 @@
         </p>
       </div>
 
+      <div id="notification-banner" class="card notification-banner">
+        <div class="notification-banner-content">
+          <div>
+            <strong>Browser Reminders</strong>
+            <p id="notification-status-text" class="muted">
+              Enable browser notifications to get alerted at your scheduled medicine times while this tab is open.
+            </p>
+          </div>
+          <button id="enable-notifications-btn" type="button" class="btn btn-primary btn-sm">
+            Enable Notifications
+          </button>
+        </div>
+      </div>
+
       <div class="stats-grid">
         <div class="card stat-card">
           <span class="stat-label">Active Medicines</span>
           <strong id="stat-medicines" class="stat-value">0</strong>
         </div>
         <div class="card stat-card">
+          <span class="stat-label">Scheduled Today</span>
+          <strong id="stat-scheduled" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-card">
           <span class="stat-label">Taken Today</span>
           <strong id="stat-taken" class="stat-value">0</strong>
         </div>
         <div class="card stat-card">
-          <span class="stat-label">Pending / Upcoming</span>
+          <span class="stat-label">Skipped Today</span>
+          <strong id="stat-skipped" class="stat-value">0</strong>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-label">Upcoming / Overdue</span>
           <strong id="stat-pending" class="stat-value">0</strong>
         </div>
       </div>
 
       <div class="card">
-        <h2>Today's Medicines</h2>
+        <h2>Overdue Doses</h2>
+        <div id="dashboard-overdue-list" class="empty-state">No overdue doses.</div>
+      </div>
+
+      <div class="card">
+        <h2>Upcoming Doses</h2>
+        <div id="dashboard-upcoming-list" class="empty-state">No upcoming doses for today.</div>
+      </div>
+
+      <div class="card">
+        <h2>Today's Schedule</h2>
         <div id="dashboard-medicines-list" class="empty-state">
           No medicines added yet. Go to <strong>Medicines</strong> to add one.
         </div>
+      </div>
+
+      <div class="card">
+        <h2>Completed Doses (Today)</h2>
+        <div id="dashboard-completed-list" class="empty-state">No doses completed yet today.</div>
       </div>
     </section>
 
@@ -101,8 +138,20 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="med-times">Scheduled Times (comma-separated)</label>
-            <input id="med-times" type="text" placeholder="e.g. 08:00, 20:00" />
+            <label for="med-times">Reminder Times (24h, comma-separated)</label>
+            <input id="med-times" type="text" placeholder="e.g. 08:00, 14:00, 20:00" />
+          </div>
+          <div class="form-group form-full">
+            <label>Schedule Days</label>
+            <div id="med-days-group" class="days-checkbox-group">
+              <label class="day-chip"><input type="checkbox" name="med-day" value="Mon" checked /> Mon</label>
+              <label class="day-chip"><input type="checkbox" name="med-day" value="Tue" checked /> Tue</label>
+              <label class="day-chip"><input type="checkbox" name="med-day" value="Wed" checked /> Wed</label>
+              <label class="day-chip"><input type="checkbox" name="med-day" value="Thu" checked /> Thu</label>
+              <label class="day-chip"><input type="checkbox" name="med-day" value="Fri" checked /> Fri</label>
+              <label class="day-chip"><input type="checkbox" name="med-day" value="Sat" checked /> Sat</label>
+              <label class="day-chip"><input type="checkbox" name="med-day" value="Sun" checked /> Sun</label>
+            </div>
           </div>
           <div class="form-group">
             <label for="med-start-date">Start Date *</label>
@@ -143,33 +192,130 @@
       </div>
     </section>
 
-    <!-- History Section (Stage 7) -->
+    <!-- History Section (Stage 8) -->
     <section id="section-history" class="page-section">
       <div class="card">
         <h2>Dose History</h2>
-        <p class="muted">Dose tracking and history will be connected in Stage 7.</p>
+        <p class="muted">
+          View and filter your recorded doses. Historical records are preserved even if a medicine schedule changes.
+        </p>
+        <div class="history-filters">
+          <div class="form-group">
+            <label for="history-filter-med">Medicine</label>
+            <select id="history-filter-med">
+              <option value="all">All Medicines</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="history-filter-status">Status</label>
+            <select id="history-filter-status">
+              <option value="all">All Statuses</option>
+              <option value="taken">Taken</option>
+              <option value="skipped">Skipped</option>
+              <option value="missed">Missed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="history-filter-from">From Date</label>
+            <input id="history-filter-from" type="date" />
+          </div>
+          <div class="form-group">
+            <label for="history-filter-to">To Date</label>
+            <input id="history-filter-to" type="date" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="history-list" class="empty-state">No dose records yet.</div>
       </div>
     </section>
 
-    <!-- Prescriptions Section (Stage 8) -->
+    <!-- Prescriptions Section (Stage 9) -->
     <section id="section-prescriptions" class="page-section">
       <div class="card">
-        <h2>Prescriptions</h2>
-        <p class="muted">Prescription storage will be connected in Stage 8.</p>
+        <h2>Upload Prescription</h2>
+        <p class="muted">
+          Store prescription documents or images locally for your active profile.
+          Files are scoped to your profile and never shared.
+        </p>
+        <div id="rx-form-message" class="alert" style="display: none;"></div>
+        <form id="prescription-form" class="form-grid">
+          <div class="form-group">
+            <label for="rx-title">Prescription Title *</label>
+            <input id="rx-title" type="text" placeholder="e.g. Dr. Rao — Fever Prescription" required />
+          </div>
+          <div class="form-group">
+            <label for="rx-date">Prescription Date *</label>
+            <input id="rx-date" type="date" required />
+          </div>
+          <div class="form-group">
+            <label for="rx-medicine">Associated Medicine (optional)</label>
+            <select id="rx-medicine">
+              <option value="">None</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rx-file">Document or Image (PDF, PNG, JPG, WEBP · Max 2 MB) *</label>
+            <input id="rx-file" type="file" accept=".pdf,image/png,image/jpeg,image/webp" required />
+          </div>
+          <div class="form-group form-full">
+            <label for="rx-notes">Notes (optional)</label>
+            <textarea id="rx-notes" rows="2" placeholder="Optional pharmacy or doctor notes"></textarea>
+          </div>
+          <div class="form-actions form-full">
+            <button type="submit" class="btn btn-primary">Upload Prescription</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Saved Prescriptions</h2>
+        <div id="prescriptions-list" class="empty-state">No prescriptions uploaded yet.</div>
       </div>
     </section>
 
-    <!-- Medicine Info Section (Stage 8) -->
+    <!-- Medicine Info Section (Stage 9) -->
     <section id="section-medicine-info" class="page-section">
       <div class="card">
         <h2>Medicine Information</h2>
-        <p class="muted">Sample medicine reference will be connected in Stage 8.</p>
+        <div class="alert alert-error" style="margin-bottom: 1rem;">
+          <strong>Medical Disclaimer:</strong> MedMate is a personal schedule and reminder tool only.
+          It is <strong>not</strong> a substitute for a doctor or pharmacist. Always consult a qualified
+          healthcare professional before starting, stopping, or changing any medicine.
+        </div>
+        <p class="muted">
+          Look up verified medicine information from trusted public health sources, or review your own
+          user-entered medicine notes below.
+        </p>
+        <div class="filter-bar" style="margin-top: 0.75rem;">
+          <input id="med-info-search" type="search" placeholder="Search medicine name (e.g. Paracetamol)..." />
+          <button id="med-info-search-btn" type="button" class="btn btn-primary btn-sm">Search MedlinePlus</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Trusted External References</h3>
+        <ul id="trusted-sources-list">
+          <li><a href="https://medlineplus.gov/druginformation.html" target="_blank" rel="noopener noreferrer">MedlinePlus — Drugs, Herbs and Supplements (U.S. National Library of Medicine)</a></li>
+          <li><a href="https://www.nhs.uk/medicines/" target="_blank" rel="noopener noreferrer">NHS Medicines A–Z (UK National Health Service)</a></li>
+          <li><a href="https://dailymed.nlm.nih.gov/dailymed/" target="_blank" rel="noopener noreferrer">DailyMed — Official FDA Drug Label Information</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Your User-Entered Medicine Notes</h3>
+        <p class="muted">These notes were entered by you and are not medically verified.</p>
+        <div id="user-med-notes-list" class="empty-state">No medicine notes recorded yet.</div>
       </div>
     </section>
   </main>
 
   <script src="js/storage.js"></script>
   <script src="js/medicines.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/prescriptions.js"></script>
+  <script src="js/medicine_info.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

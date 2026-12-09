@@ -40,6 +40,9 @@ const MedMateMedicines = (() => {
     if (submitBtn) submitBtn.textContent = "Save Medicine";
     const cancelBtn = document.getElementById("med-cancel-btn");
     if (cancelBtn) cancelBtn.style.display = "none";
+    document.querySelectorAll('input[name="med-day"]').forEach((cb) => {
+      cb.checked = true;
+    });
   }
 
   function _populateForm(med) {
@@ -53,6 +56,10 @@ const MedMateMedicines = (() => {
     document.getElementById("med-frequency").value = med.frequency;
     document.getElementById("med-times").value = (med.times || []).join(", ");
     document.getElementById("med-notes").value = med.notes || "";
+    const activeDays = med.days || ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    document.querySelectorAll('input[name="med-day"]').forEach((cb) => {
+      cb.checked = activeDays.includes(cb.value);
+    });
 
     document.getElementById("med-form-title").textContent = "Edit Medicine";
     document.getElementById("med-submit-btn").textContent = "Update Medicine";
@@ -93,21 +100,38 @@ const MedMateMedicines = (() => {
         <div class="med-item-header">
           <div>
             <strong>${med.name}</strong>
-            <span class="badge ${completed ? "badge-muted" : "badge-active"}">
-              ${completed ? "Completed" : "Active"}
+            <span class="badge ${completed ? "badge-muted" : med.paused ? "badge-paused" : "badge-active"}">
+              ${completed ? "Completed" : med.paused ? "Paused" : "Active"}
             </span>
           </div>
           <div class="med-actions">
+            ${!completed ? `<button type="button" class="btn btn-secondary btn-sm" data-action="toggle-pause">${med.paused ? "Resume" : "Pause"}</button>` : ""}
             <button type="button" class="btn btn-secondary btn-sm" data-action="edit">Edit</button>
             <button type="button" class="btn btn-danger btn-sm" data-action="delete">Delete</button>
           </div>
         </div>
         <p class="muted">${med.dosage} · ${med.formType} · ${med.frequency}</p>
         <p class="med-detail"><strong>Times:</strong> ${(med.times || []).join(", ") || "As needed"}</p>
+        <p class="med-detail"><strong>Days:</strong> ${(med.days || ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]).join(", ")}</p>
         <p class="med-detail"><strong>Instructions:</strong> ${med.instructions}</p>
         <p class="med-detail"><strong>Dates:</strong> ${med.startDate}${med.endDate ? " to " + med.endDate : " (Ongoing)"}</p>
         ${med.notes ? `<p class="med-detail"><strong>Notes:</strong> ${med.notes}</p>` : ""}
       `;
+
+      const pauseBtn = card.querySelector('[data-action="toggle-pause"]');
+      if (pauseBtn) {
+        pauseBtn.addEventListener("click", () => {
+          const current = MedMateStorage.getUserData();
+          const target = current.medicines.find((m) => m.id === med.id);
+          if (target) {
+            target.paused = !target.paused;
+            MedMateStorage.saveUserData(current);
+            renderList();
+            if (window.MedMateApp) window.MedMateApp.refreshDashboard();
+            _showMessage(`"${med.name}" ${target.paused ? "paused" : "resumed"}.`);
+          }
+        });
+      }
 
       card.querySelector('[data-action="edit"]').addEventListener("click", () => {
         _populateForm(med);
@@ -161,6 +185,10 @@ const MedMateMedicines = (() => {
       const times = timesRaw
         ? timesRaw.split(",").map((t) => t.trim()).filter(Boolean)
         : [];
+      const days = Array.from(document.querySelectorAll('input[name="med-day"]:checked')).map(
+        (cb) => cb.value
+      );
+      const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
       const data = MedMateStorage.getUserData();
 
@@ -177,6 +205,8 @@ const MedMateMedicines = (() => {
             endDate,
             frequency,
             times,
+            days,
+            timezone,
             notes,
           };
         }
@@ -188,6 +218,9 @@ const MedMateMedicines = (() => {
           name,
           dosage,
           formType,
+          paused: false,
+          days,
+          timezone,
           instructions,
           startDate,
           endDate,
